@@ -9,6 +9,8 @@
   <a href="https://cursorhop.com">cursorhop.com</a>
 </p>
 
+<img src=".github/cursorhop.webp" width="100%" alt="CursorHop: the brew command installs CursorHop in a Mac terminal, the app drops into the Dock, then one mouse moves from the Mac across to a PC and types there.">
+
 ## Install
 
 ```sh
