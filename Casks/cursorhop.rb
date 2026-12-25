@@ -21,6 +21,12 @@ cask "cursorhop" do
 
   app "CursorHop-App.app"
 
+  # Opens straight away: Homebrew's downloaded mark is taken off, as Open Anyway would.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/CursorHop-App.app"]
+  end
+
   uninstall quit: "com.cursorhop.app"
 
   zap launchctl: "com.cursorhop.turbo",
@@ -37,10 +43,4 @@ cask "cursorhop" do
         "~/Library/Preferences/com.cursorhop.app.plist",
         "~/Library/Saved Application State/com.cursorhop.app.savedState",
       ]
-
-  caveats <<~EOS
-    CursorHop is signed by CursorHop but not notarized by Apple, so macOS
-    blocks it the first time you open it. Open it once and click Done, then
-    go to System Settings > Privacy & Security and click Open Anyway.
-  EOS
 end

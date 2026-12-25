@@ -66,25 +66,19 @@ if [[ $install -eq 1 ]]; then
   check test "$archs" = "$(uname -m)"
   step "the installed version"
   /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist"
-  step "macOS still guards the first open (quarantine set, Gatekeeper says rejected)"
-  xattr -p com.apple.quarantine "$app" || echo "no quarantine attribute (unexpected)"
-  spctl --assess --type execute -vv "$app" 2>&1 || true
-  answer=s
-  if [[ -t 0 ]]; then
-    echo
-    echo "Now open CursorHop from Applications. Expect the block, then"
-    echo "System Settings > Privacy & Security > Open Anyway. When CursorHop is"
-    read -r -p "running, press Return here (or type s and Return to skip)... " answer || answer=s
-  else
-    echo "No terminal (CI): the first-open steps need a person and were skipped."
-  fi
-  if [[ "$answer" != "s" ]]; then
-    step "the running app is not translocated (its updater needs the real path)"
+  step "no downloaded mark left, so it opens straight away"
+  check test -z "$(xattr -p com.apple.quarantine "$app" 2>/dev/null)"
+  step "it opens and runs from Applications, not a translocated copy (its updater needs the real path)"
+  open "$app" || true
+  path=""
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
     path="$(ps -axo comm= | grep '/CursorHop-App.app/Contents/MacOS/CursorHop-App$' | head -1 || true)"
-    echo "running from: ${path:-not running}"
-    check test -n "$path"
-    if [[ -n "$path" ]]; then check test "${path#*AppTranslocation}" = "$path"; fi
-  fi
+    [[ -n "$path" ]] && break
+    sleep 1
+  done
+  echo "running from: ${path:-not running}"
+  check test -n "$path"
+  if [[ -n "$path" ]]; then check test "${path#*AppTranslocation}" = "$path"; fi
   step "brew uninstall --cask (quits the app first)"
   check brew uninstall --cask "$cask"
   check test ! -e "$app"

@@ -17,11 +17,7 @@
 brew install --cask cursorhop/tap/cursorhop
 ```
 
-## First open
-
-macOS blocks CursorHop the first time, because it is not notarized by Apple yet.
-
-Click **Done**, then open **System Settings > Privacy & Security** and click **Open Anyway**.
+CursorHop opens straight away and keeps itself up to date.
 
 ## Uninstall
 
@@ -29,4 +25,4 @@ Click **Done**, then open **System Settings > Privacy & Security** and click **O
 brew uninstall --cask cursorhop
 ```
 
-CursorHop updates itself. Need help? [cursorhop.com/support](https://cursorhop.com/support)
+Need help? [cursorhop.com/support](https://cursorhop.com/support)
