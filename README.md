@@ -19,6 +19,12 @@ brew install --cask cursorhop/tap/cursorhop
 
 CursorHop opens straight away and keeps itself up to date.
 
+Already have CursorHop from the website? Add `--force` to switch it to Homebrew. Your settings stay.
+
+```sh
+brew install --cask --force cursorhop/tap/cursorhop
+```
+
 ## Uninstall
 
 ```sh
