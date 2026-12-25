@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update
@@ -35,6 +36,17 @@ jobs:
           git config user.email "267315763+cursorhop@users.noreply.github.com"
           git commit -am "cursorhop $VERSION"
           git push
+
+  keepalive:
+    name: Keep the schedule on
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub pauses scheduled workflows in a repository with no activity for 60 days; enabling
+      # this workflow again on every run keeps it running between releases.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api -X PUT "repos/$REPO/actions/workflows/update.yml/enable"
 
   test:
     name: Test the new cask
