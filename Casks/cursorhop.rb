@@ -23,7 +23,7 @@ cask "cursorhop" do
 
   # Opens straight away: Homebrew's downloaded mark is taken off, as Open Anyway would. Homebrew's
   # structured postflight_steps have no step for this on purpose; the Ruby block still works in taps.
-  postflight do # rubocop:disable Cask/InstallSteps
+  postflight do
     system_command "/usr/bin/xattr",
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/CursorHop-App.app"]
   end

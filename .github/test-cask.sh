@@ -42,8 +42,12 @@ if brew trust --help >/dev/null 2>&1; then
   brew trust "$tap"
 fi
 
-step "brew style"
-check brew style --cask "$cask"
+step "brew style (one note is expected: the postflight block is kept on purpose, because Homebrew's postflight_steps cannot remove the downloaded mark)"
+style_out="$(brew style --cask "$cask" 2>&1)" && style_ok=1 || style_ok=0
+echo "$style_out" | grep -E ': [CWEF]: ' || true
+if [[ $style_ok -eq 1 ]]; then echo "ok"
+elif echo "$style_out" | grep -q "Cask/InstallSteps" && [[ -z "$(echo "$style_out" | grep -E ': [CWEF]: ' | grep -v 'Cask/InstallSteps')" ]]; then echo "ok (only the expected postflight note)"
+else echo "FAILED: brew style"; failures=$((failures + 1)); fi
 
 step "brew audit --strict --online (read any problem it lists; a signing or notarization line is expected)"
 brew audit --cask --strict --online "$cask" || echo "audit listed problems: not counted as a failure, read them above"
